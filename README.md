@@ -1,56 +1,144 @@
-# Welcome to your Expo app 👋
+# 🎬 MOVREC — Movies App
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A cross-platform movie discovery app built with **React Native**, **Expo** and **TypeScript**. Browse popular movies, search the TMDB catalogue in real time, and explore detailed information about any title — all in a sleek dark UI.
 
-## Get started
+> Runs on **Android**, **iOS** and **Web** from a single codebase.
 
-1. Install dependencies
+---
 
-   ```bash
-   npm install
-   ```
+## ✨ Features
 
-2. Start the app
+- **Popular movies feed** — the home screen lists movies sorted by popularity, fetched from TMDB's `discover` endpoint and displayed in a 3-column poster grid.
+- **Live search** — search any movie by title. Input is **debounced (500 ms)** to avoid unnecessary API calls, with loading, error and empty states.
+- **Movie details screen** — poster, title, release year, runtime (formatted as `2h 15m`), rating and vote count, overview, release date, status, genres, budget, revenue, production countries and production companies.
+- **Floating tab navigation** — a custom rounded bottom tab bar (Home, Search, Saved, Profile) with an animated highlight on the active tab.
+- **Smart data fetching & caching** — powered by TanStack Query for automatic caching, loading and error handling.
+- **File-based routing** with typed routes (Expo Router).
+- **Fallback poster** for movies without an image.
+- **Dark theme** styled with Tailwind CSS classes through NativeWind.
 
-   ```bash
-   npx expo start
-   ```
+### 🚧 Planned / In progress
 
-In the output, you'll find options to open the app in a
+- [ ] Saved movies (tab UI is in place, logic not implemented yet)
+- [ ] User profile (tab UI is in place, logic not implemented yet)
+- [ ] Trending movies section (types already defined)
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+---
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+## 🛠️ Tech Stack
 
-## Get a fresh project
+| Category | Tools |
+| --- | --- |
+| Framework | [React Native](https://reactnative.dev/) 0.88, [React](https://react.dev/) 19, [Expo](https://expo.dev/) SDK 58 |
+| Language | [TypeScript](https://www.typescriptlang.org/) |
+| Routing | [Expo Router](https://docs.expo.dev/router/introduction/) (file-based, typed routes) |
+| Styling | [NativeWind](https://www.nativewind.dev/) v4 + [Tailwind CSS](https://tailwindcss.com/) v3 |
+| Data fetching | [TanStack Query](https://tanstack.com/query) v5 |
+| API | [The Movie Database (TMDB) API](https://developer.themoviedb.org/) |
+| Animations / gestures | React Native Reanimated, Gesture Handler, Worklets |
+| Navigation primitives | React Native Screens, Safe Area Context |
+| Web support | React Native Web, `react-dom` |
+| Build & deploy | [EAS Build](https://docs.expo.dev/build/introduction/) |
+| Optimization | React Compiler (experimental) |
 
-When you're ready, run:
+---
 
-```bash
-npm run reset-project
+## 📁 Project Structure
+
+```
+movies-app/
+├── src/app/
+│   ├── _layout.tsx          # Root layout + QueryClientProvider
+│   ├── global.css           # Tailwind directives
+│   ├── (tabs)/
+│   │   ├── _layout.tsx      # Custom floating tab bar
+│   │   ├── index.tsx        # Home — popular movies
+│   │   ├── search.tsx       # Search with debounce
+│   │   ├── saved.tsx        # Saved movies (placeholder)
+│   │   └── profile.tsx      # Profile (placeholder)
+│   └── movies/
+│       └── [id].tsx         # Movie details (dynamic route)
+├── components/
+│   ├── MovieCard.tsx        # Poster card
+│   └── SearchBar.tsx        # Reusable search input
+├── services/
+│   └── api.ts               # TMDB client + React Query client
+├── interfaces/
+│   └── interfaces.d.ts      # Movie, MovieDetails, TrendingMovie types
+├── constants/
+│   ├── icons.ts             # Icon assets
+│   └── images.ts            # Image assets
+├── app.json                 # Expo configuration
+├── eas.json                 # EAS Build profiles
+└── package.json
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+---
 
-### Other setup steps
+## 🚀 Getting Started
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+### Prerequisites
 
-## Learn more
+- [Node.js](https://nodejs.org/) (LTS recommended)
+- npm or yarn
+- A free [TMDB](https://www.themoviedb.org/) account and API token
+- [Expo Go](https://expo.dev/go) on your phone, or an Android/iOS emulator
 
-To learn more about developing your project with Expo, look at the following resources:
+### 1. Clone the repository
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+```bash
+git clone https://github.com/<your-username>/movies-app.git
+cd movies-app
+```
 
-## Join the community
+### 2. Install dependencies
 
-Join our community of developers creating universal apps.
+```bash
+npm install
+```
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+### 3. Configure environment variables
+
+Create a `.env` file in the project root:
+
+```env
+EXPO_PUBLIC_API_KEY=your_tmdb_read_access_token
+```
+
+> Use the **API Read Access Token** from your TMDB account settings (**Settings → API**). It is sent as a `Bearer` token.
+
+### 4. Run the app
+
+```bash
+npm start          # Start the Expo dev server
+npm run android    # Run on Android
+npm run ios        # Run on iOS
+npm run web        # Run in the browser
+```
+
+---
+
+## 📜 Available Scripts
+
+| Script | Description |
+| --- | --- |
+| `npm start` | Start the Expo development server |
+| `npm run android` | Launch on an Android device/emulator |
+| `npm run ios` | Launch on an iOS device/simulator |
+| `npm run web` | Launch the web version |
+| `npm run lint` | Lint the project with Expo's ESLint config |
+
+---
+
+## 📦 Building with EAS
+
+Build profiles are defined in `eas.json`:
+
+```bash
+npm install -g eas-cli
+eas login
+
+eas build --profile development --platform android   # Dev client
+eas build --profile preview --platform android       # Internal testing
+eas build --profile production --platform all        # Store release
+```
